@@ -1,0 +1,29 @@
+cabal-version:      2.4
+name:               kilohinta
+version:            1.0.0
+synopsis:           Finnish coffee price-per-kilo helper by Kahvi Tarjous
+description:
+  Compare grocery and coffee offers by price per kilo (kilohinta, EUR/kg):
+  pricePerKilo, rankOffers, cheapestOffer and Finnish EUR/kg formatting,
+  with input validation.
+homepage:           https://kahvitarjous.com/kahvin-kilohinta/
+license:            MIT
+license-file:       LICENSE
+author:             Kahvi Tarjous
+maintainer:         Kahvi Tarjous <support@kahvitarjous.com>
+category:           Math
+build-type:         Simple
+extra-source-files: README.md
+
+library
+  exposed-modules:  Kilohinta
+  hs-source-dirs:   src
+  build-depends:    base >= 4.14 && < 5
+  default-language: Haskell2010
+
+test-suite spec
+  type:             exitcode-stdio-1.0
+  main-is:          Spec.hs
+  hs-source-dirs:   test
+  build-depends:    base >= 4.14 && < 5, kilohinta
+  default-language: Haskell2010
